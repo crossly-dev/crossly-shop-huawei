@@ -1,0 +1,106 @@
+/* Round 466 x 466: every row is sized to stay inside the circle at its height on the screen. */
+.keypad {
+  width: 100%;
+  height: 100%;
+  background-color: #000000;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.progress {
+  width: 180px;
+  height: 30px;
+  font-size: 22px;
+  color: #a0a0a0;
+  text-align: center;
+}
+.typed {
+  width: 280px;
+  height: 40px;
+  font-size: 30px;
+  color: #ffffff;
+  text-align: center;
+}
+.hint {
+  width: 340px;
+  height: 28px;
+  font-size: 20px;
+  color: #a0a0a0;
+  text-align: center;
+}
+.grid {
+  width: 318px;
+  height: 264px;
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+.key {
+  width: 53px;
+  height: 44px;
+  font-size: 28px;
+  color: #ffffff;
+  text-align: center;
+}
+.key:active {
+  background-color: #1f2a37;
+}
+.actions {
+  width: 228px;
+  height: 46px;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+}
+.action {
+  width: 70px;
+  height: 44px;
+  margin-left: 3px;
+  margin-right: 3px;
+  font-size: 20px;
+  color: #ffffff;
+  background-color: #1f2a37;
+  border-radius: 22px;
+}
+.action-ok {
+  width: 70px;
+  height: 44px;
+  margin-left: 3px;
+  margin-right: 3px;
+  font-size: 20px;
+  color: #ffffff;
+  background-color: #0e8a5f;
+  border-radius: 22px;
+}
+
+/* Rectangular watches (Watch Fit, 408 x 480): bigger keys. */
+@media screen and (round-screen: false) {
+  .typed {
+    width: 372px;
+  }
+  .hint {
+    width: 384px;
+  }
+  .grid {
+    width: 372px;
+    height: 312px;
+  }
+  .key {
+    width: 62px;
+    height: 52px;
+    font-size: 32px;
+  }
+  .actions {
+    width: 372px;
+    height: 56px;
+  }
+  .action {
+    width: 110px;
+    height: 52px;
+    font-size: 24px;
+  }
+  .action-ok {
+    width: 110px;
+    height: 52px;
+    font-size: 24px;
+  }
+}

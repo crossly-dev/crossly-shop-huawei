@@ -1,0 +1,9 @@
+{
+  "name": "entry",
+  "version": "1.0.0",
+  "description": "Crossly Shop watch app",
+  "main": "",
+  "author": "Crossly",
+  "license": "MIT",
+  "dependencies": {}
+}

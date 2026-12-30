@@ -1,0 +1,34 @@
+# DevEco Studio / hvigor
+/.hvigor/
+/.idea/
+/build/
+/entry/build/
+/entry/.preview/
+/oh_modules/
+/entry/oh_modules/
+/local.properties
+/.clangd
+/.clang-format
+/.clang-tidy
+oh-package-lock.json5
+
+# Signing material never belongs in git
+*.p12
+*.p7b
+*.cer
+*.csr
+/.sign/
+/signature/
+
+# Node (tests and scripts have no dependencies, but keep stray installs out)
+node_modules/
+npm-debug.log*
+
+# CI and local scratch
+/out/
+/dist/
+*.hap
+*.app
+*.bin
+.DS_Store
+Thumbs.db

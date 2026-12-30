@@ -1,0 +1,61 @@
+<list class="page">
+  <list-item class="pad"></list-item>
+  <list-item class="row-message" if="{{missing}}">
+    <div class="col">
+      <text class="message">{{ $t('strings.detail_missing') }}</text>
+    </div>
+  </list-item>
+  <list-item class="row-heading" if="{{found}}">
+    <div class="col">
+      <text class="heading">{{orderTitle}}</text>
+    </div>
+  </list-item>
+  <list-item class="row-fact" if="{{found}}">
+    <div class="col">
+      <text class="fact-label">{{ $t('strings.detail_status') }}</text>
+      <text class="fact-value">{{status}}</text>
+    </div>
+  </list-item>
+  <list-item class="row-fact" if="{{hasArrives}}">
+    <div class="col">
+      <text class="fact-label">{{ $t('strings.detail_arrives') }}</text>
+      <text class="fact-value">{{arrives}}</text>
+    </div>
+  </list-item>
+  <list-item class="row-fact" if="{{hasCarrier}}">
+    <div class="col">
+      <text class="fact-label">{{ $t('strings.detail_carrier') }}</text>
+      <text class="fact-value">{{carrier}}</text>
+    </div>
+  </list-item>
+  <list-item class="row-fact-long" if="{{hasLatest}}">
+    <div class="col">
+      <text class="fact-label">{{ $t('strings.detail_latest') }}</text>
+      <text class="fact-long">{{latest}}</text>
+    </div>
+  </list-item>
+  <list-item class="row-fact" if="{{hasShipped}}">
+    <div class="col">
+      <text class="fact-label">{{ $t('strings.detail_shipped') }}</text>
+      <text class="fact-value">{{shipped}}</text>
+    </div>
+  </list-item>
+  <list-item class="row-fact" if="{{hasDelivered}}">
+    <div class="col">
+      <text class="fact-label">{{ $t('strings.detail_delivered') }}</text>
+      <text class="fact-value">{{delivered}}</text>
+    </div>
+  </list-item>
+  <list-item class="row-fact" if="{{hasReference}}">
+    <div class="col">
+      <text class="fact-label">{{ $t('strings.detail_order_number') }}</text>
+      <text class="fact-value">{{reference}}</text>
+    </div>
+  </list-item>
+  <list-item class="row-button">
+    <div class="col">
+      <input type="button" class="button" value="{{ $t('strings.action_back') }}" onclick="back"></input>
+    </div>
+  </list-item>
+  <list-item class="pad"></list-item>
+</list>

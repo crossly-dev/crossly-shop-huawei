@@ -1,0 +1,5 @@
+<div class="boot">
+  <image class="logo" src="/common/logo.png"></image>
+  <text class="brand">{{ $t('strings.app_name') }}</text>
+  <text class="hint">{{ $t('strings.loading') }}</text>
+</div>

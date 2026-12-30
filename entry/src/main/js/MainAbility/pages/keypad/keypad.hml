@@ -1,0 +1,13 @@
+<div class="keypad">
+  <text class="progress">{{progress}}</text>
+  <text class="typed">{{shown}}</text>
+  <text class="hint" style="color: {{hintColor}};">{{hint}}</text>
+  <div class="grid">
+    <text class="key" for="{{keys}}" onclick="press($idx)">{{$item}}</text>
+  </div>
+  <div class="actions">
+    <input type="button" class="action" value="{{ $t('strings.action_back') }}" onclick="back"></input>
+    <input type="button" class="action" value="{{ $t('strings.action_delete') }}" onclick="erase" onlongpress="eraseAll"></input>
+    <input type="button" class="action-ok" value="{{ $t('strings.action_ok') }}" onclick="submit"></input>
+  </div>
+</div>

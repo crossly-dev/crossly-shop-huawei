@@ -1,0 +1,70 @@
+.page {
+  width: 100%;
+  height: 100%;
+  background-color: #000000;
+}
+.pad {
+  width: 100%;
+  height: 64px;
+}
+.col {
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.row-title {
+  width: 100%;
+  height: 56px;
+}
+.title {
+  width: 300px;
+  height: 44px;
+  font-size: 32px;
+  color: #10b981;
+  text-align: center;
+}
+.row-button {
+  width: 100%;
+  height: 76px;
+}
+.button-primary {
+  width: 260px;
+  height: 60px;
+  font-size: 26px;
+  color: #ffffff;
+  background-color: #0e8a5f;
+  border-radius: 30px;
+}
+.row-step {
+  width: 100%;
+  height: 116px;
+}
+.step {
+  width: 320px;
+  height: 104px;
+  font-size: 24px;
+  color: #ffffff;
+  text-align: center;
+}
+.warning {
+  width: 320px;
+  height: 104px;
+  font-size: 24px;
+  color: #ffb74d;
+  text-align: center;
+}
+
+/* Rectangular watches (Watch Fit): the full width is usable from top to bottom. */
+@media screen and (round-screen: false) {
+  .pad {
+    height: 20px;
+  }
+  .step {
+    width: 372px;
+  }
+  .warning {
+    width: 372px;
+  }
+}

@@ -1,0 +1,133 @@
+.page {
+  width: 100%;
+  height: 100%;
+  background-color: #000000;
+}
+.pad {
+  width: 100%;
+  height: 64px;
+}
+.col {
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.row-title {
+  width: 100%;
+  height: 56px;
+}
+.title {
+  width: 300px;
+  height: 44px;
+  font-size: 32px;
+  color: #10b981;
+  text-align: center;
+}
+.row-note {
+  width: 100%;
+  height: 48px;
+}
+.note {
+  width: 320px;
+  height: 36px;
+  font-size: 22px;
+  color: #a0a0a0;
+  text-align: center;
+  text-overflow: ellipsis;
+}
+.row-message {
+  width: 100%;
+  height: 156px;
+}
+.message {
+  width: 320px;
+  height: 144px;
+  font-size: 24px;
+  color: #ffffff;
+  text-align: center;
+}
+.row-button {
+  width: 100%;
+  height: 76px;
+}
+.button {
+  width: 260px;
+  height: 60px;
+  font-size: 26px;
+  color: #ffffff;
+  background-color: #1f2a37;
+  border-radius: 30px;
+}
+.button-primary {
+  width: 260px;
+  height: 60px;
+  font-size: 26px;
+  color: #ffffff;
+  background-color: #0e8a5f;
+  border-radius: 30px;
+}
+.row-item {
+  width: 100%;
+  height: 128px;
+}
+.row-more {
+  width: 100%;
+  height: 112px;
+}
+.more {
+  width: 320px;
+  height: 100px;
+  font-size: 22px;
+  color: #a0a0a0;
+  text-align: center;
+}
+.card {
+  width: 340px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: #141a22;
+  border-radius: 24px;
+  height: 116px;
+}
+.item-title {
+  width: 300px;
+  height: 68px;
+  font-size: 24px;
+  color: #ffffff;
+  text-align: center;
+}
+.item-strong {
+  width: 300px;
+  height: 32px;
+  font-size: 22px;
+  color: #10b981;
+  text-align: center;
+  text-overflow: ellipsis;
+}
+/* Rectangular watches (Watch Fit): the full width is usable from top to bottom. */
+@media screen and (round-screen: false) {
+  .pad {
+    height: 20px;
+  }
+  .note {
+    width: 372px;
+  }
+  .message {
+    width: 372px;
+  }
+  .more {
+    width: 372px;
+  }
+  .card {
+    width: 384px;
+  }
+  .item-title {
+    width: 352px;
+  }
+  .item-strong {
+    width: 352px;
+  }
+}

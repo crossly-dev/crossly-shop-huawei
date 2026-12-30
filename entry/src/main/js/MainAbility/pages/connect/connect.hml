@@ -1,0 +1,39 @@
+<list class="page">
+  <list-item class="pad"></list-item>
+  <list-item class="row-title">
+    <div class="col">
+      <text class="title">{{ $t('strings.connect_title') }}</text>
+    </div>
+  </list-item>
+  <list-item class="row-step" if="{{rejected}}">
+    <div class="col">
+      <text class="warning">{{ $t('strings.connect_rejected') }}</text>
+    </div>
+  </list-item>
+  <list-item class="row-step">
+    <div class="col">
+      <text class="step">{{ $t('strings.connect_step_1') }}</text>
+    </div>
+  </list-item>
+  <list-item class="row-step">
+    <div class="col">
+      <text class="step">{{ $t('strings.connect_step_2') }}</text>
+    </div>
+  </list-item>
+  <list-item class="row-step">
+    <div class="col">
+      <text class="step">{{ $t('strings.connect_step_3') }}</text>
+    </div>
+  </list-item>
+  <list-item class="row-step">
+    <div class="col">
+      <text class="step">{{ $t('strings.connect_step_4') }}</text>
+    </div>
+  </list-item>
+  <list-item class="row-button">
+    <div class="col">
+      <input type="button" class="button-primary" value="{{ $t('strings.action_enter_token') }}" onclick="enterToken"></input>
+    </div>
+  </list-item>
+  <list-item class="pad"></list-item>
+</list>

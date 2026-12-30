@@ -1,0 +1,73 @@
+<list class="page">
+  <list-item class="pad"></list-item>
+  <list-item class="row-title">
+    <div class="col">
+      <text class="title">{{ $t('strings.app_name') }}</text>
+    </div>
+  </list-item>
+  <list-item class="row-headline" if="{{hasHeadline}}">
+    <div class="col">
+      <text class="headline">{{headline}}</text>
+    </div>
+  </list-item>
+  <list-item class="row-metric" onclick="openOrders">
+    <div class="col">
+      <text class="value">{{orders}}</text>
+      <text class="label">{{ $t('strings.home_orders_label') }}</text>
+    </div>
+  </list-item>
+  <list-item class="row-metric" onclick="openOffers">
+    <div class="col">
+      <text class="value">{{offers}}</text>
+      <text class="label">{{ $t('strings.home_offers_label') }}</text>
+    </div>
+  </list-item>
+  <list-item class="row-metric" onclick="openDrops">
+    <div class="col">
+      <text class="value">{{drops}}</text>
+      <text class="label">{{ $t('strings.home_price_drops_label') }}</text>
+    </div>
+  </list-item>
+  <list-item class="row-metric">
+    <div class="col">
+      <text class="value">{{unread}}</text>
+      <text class="label">{{ $t('strings.home_unread_label') }}</text>
+    </div>
+  </list-item>
+  <list-item class="row-note" if="{{hasNote}}">
+    <div class="col">
+      <text class="note">{{note}}</text>
+    </div>
+  </list-item>
+  <list-item class="row-message" if="{{hasError}}">
+    <div class="col">
+      <text class="message">{{error}}</text>
+    </div>
+  </list-item>
+  <list-item class="row-button">
+    <div class="col">
+      <input type="button" class="button-primary" value="{{ $t('strings.action_orders') }}" onclick="openOrders"></input>
+    </div>
+  </list-item>
+  <list-item class="row-button">
+    <div class="col">
+      <input type="button" class="button" value="{{ $t('strings.action_offers') }}" onclick="openOffers"></input>
+    </div>
+  </list-item>
+  <list-item class="row-button">
+    <div class="col">
+      <input type="button" class="button" value="{{ $t('strings.action_price_drops') }}" onclick="openDrops"></input>
+    </div>
+  </list-item>
+  <list-item class="row-button">
+    <div class="col">
+      <input type="button" class="button" value="{{refreshLabel}}" onclick="refresh"></input>
+    </div>
+  </list-item>
+  <list-item class="row-button">
+    <div class="col">
+      <input type="button" class="button-wide" value="{{disconnectLabel}}" onclick="disconnect"></input>
+    </div>
+  </list-item>
+  <list-item class="pad"></list-item>
+</list>

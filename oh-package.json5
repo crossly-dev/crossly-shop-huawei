@@ -1,0 +1,8 @@
+{
+  "modelVersion": "5.1.0",
+  "name": "crossly-shop-huawei",
+  "version": "1.0.0",
+  "description": "Crossly Shop for Huawei watches",
+  "dependencies": {},
+  "devDependencies": {}
+}

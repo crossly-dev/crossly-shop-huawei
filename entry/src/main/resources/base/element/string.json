@@ -1,0 +1,7 @@
+{
+  "string": [
+    { "name": "MainAbility_label", "value": "Crossly Shop" },
+    { "name": "MainAbility_desc", "value": "Orders on the way, offers waiting on you, price drops and unread messages from Crossly Shop." },
+    { "name": "internet_reason", "value": "Loads your orders, offers, price drops and unread count from crossly.net." }
+  ]
+}

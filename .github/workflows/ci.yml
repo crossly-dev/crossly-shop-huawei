@@ -1,0 +1,108 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Unit tests and static checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Icons match the brand mark
+        id: icons
+        run: node scripts/make-icons.mjs --check
+      - name: Regenerate the icons for download
+        if: failure() && steps.icons.outcome == 'failure'
+        run: node scripts/make-icons.mjs
+      - name: Upload the regenerated icons
+        if: failure() && steps.icons.outcome == 'failure'
+        uses: actions/upload-artifact@v4
+        with:
+          name: icons
+          path: |
+            entry/src/main/resources/base/media/icon.png
+            AppScope/resources/base/media/app_icon.png
+            entry/src/main/js/MainAbility/common/logo.png
+            store/icon-216.png
+          if-no-files-found: error
+      - name: Static checks of the watch app
+        run: node --import ./test/register.mjs scripts/check-app.mjs
+      - name: Unit tests
+        env:
+          TZ: UTC
+        run: node --import ./test/register.mjs --test "test/*.test.mjs"
+
+  build:
+    name: Build the watch app (hvigorw assembleHap)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      # Command Line Tools for HarmonyOS 5.1.0.840 from Huawei's public mirror: no account, no login.
+      # It carries hvigorw, ohpm and the HarmonyOS SDK for API 18, lite wearable toolchain included.
+      CLT_URL: https://repo.huaweicloud.com/harmonyos/ohpm/5.1.0/commandline-tools-linux-x64-5.1.0.840.zip
+      CLT_SHA256: 1dcefa4741dc289277560b2802040e0c45b433898d8db453d711d5376e0478f1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Cache the command line tools archive
+        id: clt
+        uses: actions/cache@v4
+        with:
+          path: ~/clt.zip
+          key: harmonyos-clt-${{ env.CLT_SHA256 }}
+      - name: Download the command line tools
+        if: steps.clt.outputs.cache-hit != 'true'
+        run: curl -fsSL --retry 3 -o ~/clt.zip "$CLT_URL"
+      - name: Verify and unpack
+        run: |
+          echo "$CLT_SHA256  $HOME/clt.zip" | sha256sum -c -
+          unzip -q ~/clt.zip -d "$HOME"
+          echo "$HOME/command-line-tools/bin" >> "$GITHUB_PATH"
+          echo "DEVECO_SDK_HOME=$HOME/command-line-tools/sdk" >> "$GITHUB_ENV"
+      - name: Tool versions
+        run: |
+          cat "$HOME/command-line-tools/version.txt" || true
+          echo "hvigorw $(hvigorw --version)"
+          echo "ohpm $(ohpm --version)"
+          java -version 2>&1 | head -1
+      - name: Build (debug)
+        run: |
+          ohpm install --all
+          hvigorw assembleHap --mode module -p product=default -p buildMode=debug --no-daemon
+          mkdir -p out/debug out/debug-js
+          cp -r entry/build/default/outputs/default/. out/debug/
+          cp -r entry/build/default/intermediates/lite_source/default/. out/debug-js/
+      - name: Build (release)
+        run: |
+          hvigorw clean --no-daemon
+          hvigorw assembleHap --mode module -p product=default -p buildMode=release --no-daemon
+          mkdir -p out/release out/release-js
+          cp -r entry/build/default/outputs/default/. out/release/
+          cp -r entry/build/default/intermediates/lite_source/default/. out/release-js/
+      - name: Check what was built
+        run: node scripts/check-build.mjs out
+      - name: Upload the unsigned packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: crossly-shop-huawei-unsigned
+          path: |
+            out/debug/entry-default-unsigned.hap
+            out/release/entry-default-unsigned.hap
+          if-no-files-found: error

@@ -1,0 +1,54 @@
+<list class="page">
+  <list-item class="pad"></list-item>
+  <list-item class="row-title">
+    <div class="col">
+      <text class="title">{{ $t('strings.price_drops_title') }}</text>
+    </div>
+  </list-item>
+  <list-item class="row-note" if="{{hasNote}}">
+    <div class="col">
+      <text class="note">{{note}}</text>
+    </div>
+  </list-item>
+  <list-item class="row-message" if="{{hasError}}">
+    <div class="col">
+      <text class="message">{{error}}</text>
+    </div>
+  </list-item>
+  <list-item class="row-message" if="{{denied}}">
+    <div class="col">
+      <text class="message">{{ $t('strings.section_denied') }}</text>
+    </div>
+  </list-item>
+  <list-item class="row-message" if="{{isEmpty}}">
+    <div class="col">
+      <text class="message">{{ $t('strings.price_drops_empty') }}</text>
+    </div>
+  </list-item>
+  <list-item class="row-item" for="{{rows}}" tid="slug">
+    <div class="col">
+      <div class="card">
+        <text class="item-title">{{$item.title}}</text>
+        <text class="item-strong">{{$item.now}}</text>
+        <text class="item-line">{{$item.was}}</text>
+        <text class="item-line">{{$item.source}}</text>
+      </div>
+    </div>
+  </list-item>
+  <list-item class="row-more" if="{{hasMore}}">
+    <div class="col">
+      <text class="more">{{more}}</text>
+    </div>
+  </list-item>
+  <list-item class="row-button">
+    <div class="col">
+      <input type="button" class="button-primary" value="{{refreshLabel}}" onclick="refresh"></input>
+    </div>
+  </list-item>
+  <list-item class="row-button">
+    <div class="col">
+      <input type="button" class="button" value="{{ $t('strings.action_back') }}" onclick="back"></input>
+    </div>
+  </list-item>
+  <list-item class="pad"></list-item>
+</list>
